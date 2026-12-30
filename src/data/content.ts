@@ -5,19 +5,68 @@ export interface ProcessStep {name:string;description:string}
 export interface Testimonial {quote:string;name:string;role:string;company:string}
 export interface TeamMember {name:string;role:string;expertise:string;initials:string}
 export interface ContactFields {name:string;email:string;company:string;service:string;message:string}
-export const firm={name:"Nexora Tech Consulting",tagline:"Engineering clarity into complex systems.",headline:"Complex systems. Clear direction.",description:"We modernize software, untangle infrastructure, and build the systems your next stage of growth depends on."};
+export const firm={name:"Nexora Tech Consulting",tagline:"Technology, marketing and strategy for digital growth.",headline:"Build smarter. Grow digitally.",description:"We connect web and mobile development, digital marketing, analytics and strategic consulting to help B2B and B2C businesses grow."};
 export const services:Service[]=[
-{name:"Architecture & modernization",description:"Replace fragile legacy dependencies without interrupting the business that relies on them.",deliverables:["Architecture assessment","Incremental migration roadmap","Replacement systems"]},
-{name:"Cloud & infrastructure",description:"Make infrastructure predictable to operate, secure to deploy, and easier to pay for.",deliverables:["Infrastructure as code","Deployment pipelines","Cost and reliability review"]},
-{name:"Product engineering",description:"Build maintainable software around the workflows your customers actually use.",deliverables:["Technical discovery","Full-stack development","Automated testing"]},
-{name:"Data & AI engineering",description:"Turn disconnected data and experimental models into dependable production workflows.",deliverables:["Data integration","AI evaluation","Monitoring and governance"]},
-{name:"Security & resilience",description:"Reduce operational risk before it becomes an incident your customers notice.",deliverables:["Security assessment","Identity architecture","Recovery runbooks"]},
-{name:"Technology advisory",description:"Get independent engineering judgment before committing budget to consequential technology decisions.",deliverables:["Due diligence","Build-versus-buy assessment","Investment roadmap"]}];
+  {
+    "name": "Web Development",
+    "description": "Build responsive websites and online stores designed around your customers and business objectives.",
+    "deliverables": [
+      "Custom websites, e-commerce and UX/UI",
+      "CRM, analytics and API integrations",
+      "Technical SEO and launch support"
+    ]
+  },
+  {
+    "name": "Mobile App Development",
+    "description": "Create intuitive mobile experiences for iOS and Android, backed by reliable integrations.",
+    "deliverables": [
+      "Native and cross-platform applications",
+      "Interface design and backend integration",
+      "Testing, maintenance and updates"
+    ]
+  },
+  {
+    "name": "SEO & Paid Advertising",
+    "description": "Reach customers searching for your products and services through measurable organic and paid acquisition.",
+    "deliverables": [
+      "SEO audits, content and local search",
+      "Google Ads and YouTube campaigns",
+      "Campaign measurement and A/B testing"
+    ]
+  },
+  {
+    "name": "Social Media Marketing",
+    "description": "Build a consistent brand presence and reach relevant audiences across social platforms.",
+    "deliverables": [
+      "Content strategy and community management",
+      "Meta and LinkedIn advertising",
+      "Audience targeting and retargeting"
+    ]
+  },
+  {
+    "name": "Analytics & Optimization",
+    "description": "Understand customer behavior and improve digital performance using actionable data.",
+    "deliverables": [
+      "Web analytics and KPI dashboards",
+      "Conversion rate optimization",
+      "Automated reporting and growth analysis"
+    ]
+  },
+  {
+    "name": "Strategic Consulting",
+    "description": "Connect technology, marketing and business priorities into a practical growth roadmap.",
+    "deliverables": [
+      "Market and audience research",
+      "Digital transformation and marketing strategy",
+      "Customer journey and sales planning"
+    ]
+  }
+];
 export const caseStudies:CaseStudy[]=[
 {client:"Northline Logistics",industry:"Supply chain",challenge:"A tightly coupled dispatch platform made routine releases risky.",metrics:[{value:"−42%",label:"Infrastructure cost"},{value:"4×",label:"Deployment frequency"}],quote:"The migration was designed around our operating hours."},
 {client:"Meridian Financial",industry:"Financial services",challenge:"Manual reconciliation consumed hours of analyst time every morning.",metrics:[{value:"−78%",label:"Reconciliation time"},{value:"99.95%",label:"Target availability"}],quote:"We could explain where every number came from."},
 {client:"Forma Commerce",industry:"Digital commerce",challenge:"Seasonal demand exposed checkout bottlenecks.",metrics:[{value:"3.2×",label:"Peak throughput"},{value:"−61%",label:"Checkout latency"}],quote:"Performance became something we could measure and improve."}];
-export const process:ProcessStep[]=[{name:"Diagnose",description:"We examine systems, constraints and operating costs. You receive a written assessment of what matters and what can wait."},{name:"Design",description:"We compare technical options against your budget. Together we agree on architecture and acceptance criteria."},{name:"Deliver",description:"We work in small, reviewable increments. Every release includes testing and operational readiness checks."},{name:"Transfer",description:"We hand over code, runbooks and architectural decisions. Your team retains the knowledge to operate independently."}];
+export const process:ProcessStep[]=[{name:"Discover",description:"We assess your business, audience, digital presence and goals."},{name:"Plan",description:"We define the right channels, technical solutions, budget and success metrics."},{name:"Execute",description:"We build, launch and test your digital solutions and campaigns."},{name:"Optimize",description:"We review performance, refine the approach and share actionable reporting."}];
 export const testimonials:Testimonial[]=[{name:"Alex Morgan",role:"CTO",company:"Northline Logistics",quote:"They identified the expensive problems first."},{name:"Sarah Chen",role:"VP Engineering",company:"Forma Commerce",quote:"We could review working software every week."},{name:"Daniel Laurent",role:"Technology Director",company:"Meridian Financial",quote:"Architecture decisions came with trade-offs and cost estimates."},{name:"Priya Shah",role:"Head of Product",company:"Aster Systems",quote:"Our engineers owned the system from day one."}];
 export const team:TeamMember[]=[{name:"Adrian Cole",role:"Principal Architect",expertise:"Distributed systems and modernization.",initials:"AC"},{name:"Maya Laurent",role:"Engineering Director",expertise:"Technical delivery and operations.",initials:"ML"},{name:"Daniel Park",role:"Cloud Architect",expertise:"Infrastructure automation and reliability.",initials:"DP"},{name:"Nadia Rahman",role:"Data & AI Lead",expertise:"Production ML and data platforms.",initials:"NR"},{name:"Lucas Bennett",role:"Security Engineer",expertise:"Application security and identity.",initials:"LB"},{name:"Elena Rossi",role:"Product Engineering Lead",expertise:"Complex applications and accessibility.",initials:"ER"}];
 export const contact={heading:"Tell us what needs to work better.",description:"Describe the system, constraint, or decision you're facing.",fields:{name:"Full name",email:"Work email",company:"Company",service:"Area of interest",message:"What are you working on?"},success:"Demo submission complete. No message has been transmitted.",error:"Unable to submit. Please try again.",submit:"Send project inquiry",submitting:"Sending inquiry…"};
