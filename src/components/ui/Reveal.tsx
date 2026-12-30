@@ -1,0 +1,1 @@
+import type {ReactNode} from 'react';import {motion} from 'framer-motion';import {useScrollReveal} from '../../hooks/useScrollReveal';export function Reveal({children,index=0,className}:{children:ReactNode;index?:number;className?:string}){return <motion.div className={className} {...useScrollReveal(index)}>{children}</motion.div>}

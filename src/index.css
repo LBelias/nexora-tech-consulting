@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root{--bg:#F7F8FA;--bg-elevated:#FFFFFF;--fg:#111318;--fg-muted:#515B6B;--border:#D5DAE2;--accent:#1749D1;--accent-fg:#FFFFFF;color-scheme:light}
+.dark{--bg:#101216;--bg-elevated:#191D24;--fg:#F3F5F7;--fg-muted:#A4AFBF;--border:#343C48;--accent:#8BA9FF;--accent-fg:#101216;color-scheme:dark}
+body{@apply bg-bg text-fg font-sans text-body antialiased;margin:0}
+section{scroll-margin-top:88px}.section{@apply py-16 md:py-24 lg:py-32 border-t border-border}
+.eyebrow{@apply font-mono text-caption text-accent uppercase font-medium}
+a,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.nav-link{@apply transition-colors duration-micro hover:text-accent}
+.button{@apply inline-flex items-center justify-center gap-3 min-h-12 px-5 py-3 rounded font-semibold text-caption border}
+.primary{@apply bg-accent text-accent-fg border-transparent transition-colors duration-micro}.primary:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 88%,var(--fg) 12%)}
+.secondary{@apply border-fg text-fg transition-colors duration-micro hover:border-accent}
+.icon-button{@apply inline-flex items-center justify-center w-11 h-11 rounded transition-colors duration-micro hover:bg-bg-elevated}
+button:disabled{opacity:.55;cursor:not-allowed}
+.field{@apply w-full rounded border border-fg-muted bg-bg-elevated px-3 py-3 text-body transition-colors duration-micro hover:border-accent}
+.field[aria-invalid=true]{border:2px solid var(--accent)}
+.skip{position:absolute;left:24px;top:-100px;z-index:100}.skip:focus{top:12px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}

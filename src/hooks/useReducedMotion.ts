@@ -1,0 +1,1 @@
+import {useReducedMotion as useMotion} from 'framer-motion';export const useReducedMotion=()=>Boolean(useMotion());

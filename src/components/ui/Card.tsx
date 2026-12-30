@@ -1,0 +1,1 @@
+import {memo,type ReactNode} from 'react';export const Card=memo(function Card({children,className=''}:{children:ReactNode;className?:string}){return <article className={'border border-border bg-bg-elevated rounded p-6 md:p-8 '+className}>{children}</article>});
