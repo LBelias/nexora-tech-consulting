@@ -18,3 +18,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .field[aria-invalid=true]{border:2px solid var(--accent)}
 .skip{position:absolute;left:24px;top:-100px;z-index:100}.skip:focus{top:12px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+
+@media(min-width:768px){.testimonial-collage{width:min(100%,1100px);min-height:clamp(440px,48vw,650px)}.testimonial-float{position:absolute;left:var(--card-x);top:var(--card-y);width:43%;rotate:var(--card-rotation);}.testimonial-float:nth-child(3){z-index:2}.testimonial-float:nth-child(4){z-index:3}}
+@media(prefers-reduced-motion:reduce){.testimonial-float{rotate:none}}
