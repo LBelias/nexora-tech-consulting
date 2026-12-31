@@ -5,60 +5,60 @@ export interface ProcessStep {name:string;description:string}
 export interface Testimonial {quote:string;name:string;role:string;company:string}
 export interface TeamMember {name:string;role:string;expertise:string;initials:string}
 export interface ContactFields {name:string;email:string;company:string;service:string;message:string}
-export const firm={name:"MAYOL",tagline:"Technology, marketing and strategy for digital growth.",headline:"Build smarter. Grow digitally.",description:"We connect web and mobile development, digital marketing, analytics and strategic consulting to help B2B and B2C businesses grow."};
+export const firm={name:"MAYOL",tagline:"AI, technology and strategy for digital growth.",headline:"Build smarter. Grow digitally.",description:"We combine artificial intelligence, software engineering and digital strategy to build intelligent solutions that help businesses innovate, automate and grow."};
 export const services:Service[]=[
   {
     "name": "Web Development",
-    "description": "Build responsive websites and online stores designed around your customers and business objectives.",
+    "description": "Build responsive websites and online stores with AI assistants, intelligent integrations and customer-focused UX/UI, supported by technical SEO and launch testing.",
     "deliverables": [
-      "Custom websites, e-commerce and UX/UI",
-      "CRM, analytics and API integrations",
-      "Technical SEO and launch support"
+      "AI-powered websites and e-commerce",
+      "Intelligent chatbots, CRM and API integrations",
+      "Custom development, UX/UI and technical SEO"
     ]
   },
   {
     "name": "Mobile App Development",
-    "description": "Create intuitive mobile experiences for iOS and Android, backed by reliable integrations.",
+    "description": "Develop native and cross-platform apps with AI features where useful, reliable backend integrations, testing and ongoing maintenance.",
     "deliverables": [
-      "Native and cross-platform applications",
-      "Interface design and backend integration",
-      "Testing, maintenance and updates"
+      "AI-powered mobile applications",
+      "Intelligent recommendations and assistants",
+      "Native and cross-platform development"
     ]
   },
   {
     "name": "SEO & Paid Advertising",
-    "description": "Reach customers searching for your products and services through measurable organic and paid acquisition.",
+    "description": "Combine AI-assisted research with human-reviewed SEO, Google Ads and YouTube campaigns, measurement and A/B testing.",
     "deliverables": [
-      "SEO audits, content and local search",
-      "Google Ads and YouTube campaigns",
-      "Campaign measurement and A/B testing"
+      "AI-driven SEO and keyword intelligence",
+      "Predictive campaign optimization",
+      "Google Ads, YouTube and intelligent targeting"
     ]
   },
   {
     "name": "Social Media Marketing",
-    "description": "Build a consistent brand presence and reach relevant audiences across social platforms.",
+    "description": "Combine AI-assisted content workflows with brand oversight, community management and campaigns across Meta and LinkedIn.",
     "deliverables": [
-      "Content strategy and community management",
-      "Meta and LinkedIn advertising",
-      "Audience targeting and retargeting"
+      "AI-assisted content creation",
+      "Intelligent audience targeting and retargeting",
+      "Sentiment analysis and social listening"
     ]
   },
   {
     "name": "Analytics & Optimization",
-    "description": "Understand customer behavior and improve digital performance using actionable data.",
+    "description": "Use actionable data, KPI dashboards and predictive models where data quality permits to improve conversion and digital performance.",
     "deliverables": [
-      "Web analytics and KPI dashboards",
-      "Conversion rate optimization",
-      "Automated reporting and growth analysis"
+      "AI-powered predictive analytics",
+      "Intelligent dashboards and insights",
+      "Automated reporting and optimization"
     ]
   },
   {
     "name": "Strategic Consulting",
-    "description": "Connect technology, marketing and business priorities into a practical growth roadmap.",
+    "description": "Align AI adoption, market research, digital transformation and customer journey planning with practical business goals and responsible technology choices.",
     "deliverables": [
-      "Market and audience research",
-      "Digital transformation and marketing strategy",
-      "Customer journey and sales planning"
+      "AI strategy and business transformation",
+      "Intelligent workflow automation",
+      "Technology and digital growth consulting"
     ]
   }
 ];
