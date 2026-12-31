@@ -11,7 +11,7 @@ function ArchitectureGraphic(){
  const scale=useTransform(glow,[0,1],[1,1.05]),halo=useTransform(glow,[0,1],[0,.32]);
  function move(e:PointerEvent<HTMLDivElement>){if(reduced||e.pointerType==='touch')return;const b=e.currentTarget.getBoundingClientRect();x.set(Math.max(-1,Math.min(1,(e.clientX-b.left)/b.width*2-1)));y.set(Math.max(-1,Math.min(1,(e.clientY-b.top)/b.height*2-1)));active.set(1)}
  function reset(){x.set(0);y.set(0);active.set(0)}
- return <div className="p-6 bg-bg-elevated rounded" onPointerMove={move} onPointerLeave={reset} onPointerCancel={reset} style={{perspective:800}}>
+ return <div className="p-6" onPointerMove={move} onPointerLeave={reset} onPointerCancel={reset} style={{perspective:800}}>
  <motion.svg viewBox="0 0 320 280" className="w-full text-accent" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true" style={{rotateX,rotateY,scale}}>
  <motion.g style={{x:innerX,y:innerY}}><path d="M160 20 280 90v100l-120 70L40 190V90Z M160 20v240M40 90l240 100M280 90 40 190M40 90l120 70 120-70M160 160v100"/><circle cx="160" cy="140" r="75"/></motion.g>
  <motion.g style={{x:dx,y:dy}}><circle cx="160" cy="140" r="40"/>{[40,160,280].map(n=><g key={n}><motion.circle cx={n} cy={n===160?140:90} r="13" fill="currentColor" stroke="none" style={{opacity:halo}}/><circle cx={n} cy={n===160?140:90} r="4" fill="currentColor"/></g>)}</motion.g>
