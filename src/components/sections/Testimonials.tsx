@@ -21,7 +21,7 @@ export default function Testimonials(){
  function reset(){cards.current.forEach(card=>{if(card)card.style.transform='translate(0px,0px)'})}
  function repel(e:PointerEvent<HTMLDivElement>){if(reduced||e.pointerType!=='mouse'||!window.matchMedia('(min-width:1024px)').matches)return;cards.current.forEach(card=>{if(!card)return;const anchor=card.closest('figure');if(!anchor)return;const b=anchor.getBoundingClientRect();const dx=b.left+b.width/2-e.clientX,dy=b.top+b.height/2-e.clientY;const d=Math.hypot(dx,dy);const radius=Math.hypot(b.width/2,b.height/2)+65;const force=Math.max(0,1-d/radius)*180;const angle=d<1?Math.PI/4:Math.atan2(dy,dx);card.style.transform='translate('+Math.cos(angle)*force+'px,'+Math.sin(angle)*force+'px)'})}
  return <section aria-labelledby="quotes-title" className="section overflow-hidden"><Container>
- <h2 id="quotes-title" className="text-h2 font-semibold text-center">What people say</h2><p className="text-center text-caption text-fg-muted mt-3">Illustrative testimonials and simulated reactions — not actual customer feedback or engagement.</p>
+ <h2 id="quotes-title" className="text-h2 font-semibold text-center">What people say</h2>
 
  <div className="relative mx-auto mt-12 grid gap-4 md:block testimonial-collage" onPointerMove={repel} onPointerLeave={reset} onPointerCancel={reset}>
  {testimonials.map((t,i)=>{const p=positions[i%positions.length];return <ScrollCard key={t.name} index={i} style={{'--card-x':p.x+'%','--card-y':p.y+'%','--card-rotation':p.r+'deg'} as MotionStyle}>
