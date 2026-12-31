@@ -2,7 +2,6 @@ import {useState} from 'react';
 import {services} from '../../data/content';
 import {Container} from '../ui/Container';
 import {Reveal} from '../ui/Reveal';
-import {Button} from '../ui/Button';
 export default function Services(){
  const [expanded,setExpanded]=useState<string[]>([]);
  return <section id="services" aria-labelledby="services-title" className="section"><Container>
@@ -13,7 +12,7 @@ export default function Services(){
  <h3 className="relative text-h3 font-semibold mb-6">{s.name}</h3>
  <ul className="relative list-disc list-outside pl-5 space-y-3 mb-8 text-body">{s.deliverables.map(d=><li key={d}>{d}</li>)}</ul>
  <div className="relative mt-auto"><button type="button" className="button primary" aria-expanded={open} aria-controls={'service-details-'+i} onClick={()=>setExpanded(prev=>open?prev.filter(n=>n!==s.name):[...prev,s.name])}>{open?'Show less':'More'}<span aria-hidden="true">{open?'−':'+'}</span></button>
- <div id={'service-details-'+i} hidden={!open} className="mt-5"><p className="text-fg-muted mb-4">{s.description}</p><Button secondary href="#contact">Discuss your project</Button></div></div>
+ <div id={'service-details-'+i} hidden={!open} className="mt-5"><p className="text-fg-muted">{s.description}</p></div></div>
  </article></Reveal>})}
  </div></Container></section>
 }
