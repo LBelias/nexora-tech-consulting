@@ -1,20 +1,15 @@
-import {useState} from 'react';
 import {motion} from 'framer-motion';
 import {testimonials} from '../../data/content';
 import {Container} from '../ui/Container';
-import {Reveal} from '../ui/Reveal';
 import {useReducedMotion} from '../../hooks/useReducedMotion';
+const positions=[{x:4,y:8,r:-5},{x:36,y:2,r:10},{x:20,y:35,r:-3},{x:52,y:43,r:5}];
 export default function Testimonials(){
  const reduced=useReducedMotion();
- const [paused,setPaused]=useState(false);
- const [hovered,setHovered]=useState(false);
- const [focused,setFocused]=useState(false);
- const stopped=reduced||paused||hovered||focused;
  return <section aria-labelledby="quotes-title" className="section overflow-hidden"><Container>
- <Reveal className="text-center mb-12"><h2 id="quotes-title" className="text-h2 font-semibold">What people say</h2><p className="text-caption text-fg-muted mt-4">Illustrative feedback — fictional examples, not client endorsements.</p></Reveal>
- <div className="flex justify-end mb-4"><button type="button" className="button secondary" aria-pressed={paused} onClick={()=>setPaused(p=>!p)} disabled={reduced}>{reduced?'Motion disabled':paused?'Resume animation':'Pause animation'}</button></div>
- <div className="overflow-x-auto pb-4" tabIndex={0} aria-label="Example feedback cards" onMouseEnter={()=>setHovered(true)} onMouseLeave={()=>setHovered(false)} onFocus={()=>setFocused(true)} onBlur={()=>setFocused(false)}>
- <motion.div className="flex gap-6 w-max" animate={stopped?{x:0}:{x:[0,-48,0]}} transition={stopped?{duration:0}:{duration:12,ease:'easeInOut',repeat:Infinity}}>
- {testimonials.map(t=><figure key={t.name} className="w-72 md:w-96 shrink-0 rounded border border-border bg-bg-elevated p-6"><div className="flex items-center gap-3 mb-5"><span aria-hidden="true" className="w-11 h-11 shrink-0 rounded-full border border-border bg-bg flex items-center justify-center font-mono text-accent">{t.name.split(' ').map(n=>n[0]).join('')}</span><figcaption><p className="font-semibold text-body">{t.name}</p><p className="text-caption text-fg-muted">{t.role} · {t.company}</p></figcaption></div><blockquote className="text-body-lg">“{t.quote}”</blockquote></figure>)}
- </motion.div></div></Container></section>
+ <h2 id="quotes-title" className="text-h2 font-semibold text-center">What people say</h2>
+ <p className="text-caption text-fg-muted text-center mt-3">Illustrative feedback — fictional examples, not client endorsements.</p>
+ <div className="relative mx-auto mt-12 grid gap-4 md:block testimonial-collage">
+ {testimonials.map((t,i)=>{const p=positions[i%positions.length];return <motion.figure key={t.name} className="testimonial-float bg-white text-slate-900 border border-slate-200 rounded-2xl p-5 shadow-lg" style={{'--card-x':p.x+'%','--card-y':p.y+'%','--card-rotation':p.r+'deg'} as React.CSSProperties} initial={reduced?false:{opacity:0,y:55}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:reduced?0:.7,delay:reduced?0:i*.16,ease:[.22,1,.36,1]}}>
+ <div className="flex items-center gap-3 mb-3"><span aria-hidden="true" className="w-10 h-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center font-mono text-slate-600">{t.name.split(' ').map(n=>n[0]).join('')}</span><figcaption><p className="font-semibold text-sm">{t.name}</p><p className="text-xs text-slate-500">{t.role} · {t.company}</p></figcaption></div><blockquote className="text-sm leading-relaxed">“{t.quote}”</blockquote><div aria-hidden="true" className="mt-3 flex gap-4 text-slate-400"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 8c0-5-6-6-8-2-2-4-8-3-8 2 0 4 8 10 8 10s8-6 8-10Z"/></svg><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 11a8 8 0 0 1-8 8H5l2-4a8 8 0 1 1 13-4Z"/></svg></div></motion.figure>})}
+ </div></Container></section>
 }
