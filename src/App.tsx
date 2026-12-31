@@ -1,17 +1,28 @@
-import {motion,useMotionValue,useSpring,useScroll,useTransform,useReducedMotion} from 'framer-motion';
-import {useEffect} from 'react';
+import {useReducedMotion} from 'framer-motion';
+import {useEffect,useRef} from 'react';
+const shapes=['M100 190C180 50 300 190 420 120S650 20 725 150 730 350 600 370 470 530 320 460 40 365 100 190Z','M400 35C590 20 760 160 690 310S480 550 310 490 40 340 110 190 250 55 400 35Z','M85 280C40 120 230 35 380 150S620 30 730 180 660 410 480 390 180 550 85 280Z'];
 function LiquidGlass(){
  const reduced=useReducedMotion();
- const mx=useMotionValue(0),my=useMotionValue(0);
- const x=useSpring(mx,{stiffness:45,damping:22}),y=useSpring(my,{stiffness:45,damping:22});
- const {scrollYProgress}=useScroll();
- const drift=useTransform(scrollYProgress,[0,.5,1],['-12vw','18vw','-8vw']);
- const rotation=useTransform(scrollYProgress,[0,1],[-18,45]);
- useEffect(()=>{if(reduced)return;const move=(e:PointerEvent)=>{if(e.pointerType!=='mouse')return;mx.set((e.clientX/window.innerWidth-.5)*180);my.set((e.clientY/window.innerHeight-.5)*120)};const reset=()=>{mx.set(0);my.set(0)};window.addEventListener('pointermove',move);document.documentElement.addEventListener('pointerleave',reset);return()=>{window.removeEventListener('pointermove',move);document.documentElement.removeEventListener('pointerleave',reset)}},[reduced,mx,my]);
- return <div aria-hidden="true" className="liquid-background"><motion.div className="liquid-drift" style={reduced?undefined:{x:drift,rotate:rotation}}><motion.div style={reduced?undefined:{x,y}}><motion.svg viewBox="0 0 800 560" className="liquid-object" animate={reduced?undefined:{scale:[1,1.06,1],rotate:[-3,4,-3]}} transition={{duration:13,repeat:Infinity,ease:'easeInOut'}}>
- <defs><linearGradient id="glass-rim" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c9f2ff"/><stop offset=".25" stopColor="#3158ed"/><stop offset=".55" stopColor="#9b8aff"/><stop offset=".8" stopColor="#142653"/><stop offset="1" stopColor="#7edaff"/></linearGradient><radialGradient id="glass-fill" cx=".3" cy=".2" r=".85"><stop stopColor="#91caff" stopOpacity=".8"/><stop offset=".32" stopColor="#3158ed" stopOpacity=".22"/><stop offset=".7" stopColor="#080d28" stopOpacity=".75"/><stop offset="1" stopColor="#7760ff" stopOpacity=".7"/></radialGradient><filter id="glass-blur"><feGaussianBlur stdDeviation="18"/></filter><clipPath id="glass-clip"><path d="M100 190C180 50 300 190 420 120S650 20 725 150 730 350 600 370 470 530 320 460 40 365 100 190Z"/></clipPath></defs>
- <path d="M100 190C180 50 300 190 420 120S650 20 725 150 730 350 600 370 470 530 320 460 40 365 100 190Z" fill="url(#glass-fill)" stroke="url(#glass-rim)" strokeWidth="4"/>
- <g clipPath="url(#glass-clip)" filter="url(#glass-blur)" fill="none"><path d="M80 240Q180 70 350 200T720 110" stroke="#86cfff" strokeWidth="34" opacity=".65"/><path d="M120 350Q330 520 460 350T740 270" stroke="#6558ff" strokeWidth="55" opacity=".8"/><path d="M80 290Q290 100 420 310T750 180" stroke="#070d27" strokeWidth="100" opacity=".7"/></g>
- </motion.svg></motion.div></motion.div></div>
+ const refs=useRef<(HTMLDivElement|null)[]>([]);
+ useEffect(()=>{
+ if(reduced)return;
+ let w=window.innerWidth,h=window.innerHeight,frame=0,last=0,px=0,py=0,scroll=window.scrollY;
+ const bodies=[{x:.25,y:.35,vx:48,vy:29,s:.58,a:0,p:0},{x:.72,y:.55,vx:-38,vy:-31,s:.40,a:30,p:0},{x:.48,y:.82,vx:29,vy:-45,s:.27,a:-25,p:0}].map(b=>({...b,x:b.x*w,y:b.y*h}));
+ const radius=(b:typeof bodies[number])=>Math.min(w*b.s, h*.85)*.34;
+ const move=(e:PointerEvent)=>{if(e.pointerType==='mouse'){px=e.clientX/w-.5;py=e.clientY/h-.5}};
+ const reset=()=>{px=0;py=0};
+ const resize=()=>{w=window.innerWidth;h=window.innerHeight};
+ const onScroll=()=>{const d=Math.max(-100,Math.min(100,window.scrollY-scroll));scroll=window.scrollY;bodies.forEach((b,i)=>{b.vy+=d*.18*(i===1?1:-1);b.vx+=d*.09*(i===0?-1:1)})};
+ const tick=(now:number)=>{const dt=last?Math.min(.035,(now-last)/1000):0;last=now;
+ bodies.forEach((b,i)=>{const r=radius(b);b.vx+=px*(i===1?-1:1)*22*dt;b.vy+=py*22*dt;const speed=Math.hypot(b.vx,b.vy);if(speed>120){b.vx*=120/speed;b.vy*=120/speed}if(speed<20){b.vx+=Math.cos(i+now/5000)*12*dt;b.vy+=Math.sin(i+now/5000)*12*dt}b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.x<r||b.x>w-r){b.x=Math.max(r,Math.min(w-r,b.x));b.vx=b.x<=r?Math.abs(b.vx):-Math.abs(b.vx)}if(b.y<r||b.y>h-r){b.y=Math.max(r,Math.min(h-r,b.y));b.vy=b.y<=r?Math.abs(b.vy):-Math.abs(b.vy)}b.a+=dt*(i===1?-5:4);b.p*=Math.exp(-4*dt)});
+ for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){const a=bodies[i],b=bodies[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),r=radius(a)+radius(b);if(d<r){const nx=d>0?dx/d:1,ny=d>0?dy/d:0,over=(r-d)/2;a.x-=nx*over;a.y-=ny*over;b.x+=nx*over;b.y+=ny*over;const v=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;if(v<0){const impulse=-v*1.05+12;a.vx-=nx*impulse;a.vy-=ny*impulse;b.vx+=nx*impulse;b.vy+=ny*impulse;a.p=b.p=1}}}
+ bodies.forEach((b,i)=>{const el=refs.current[i];if(el){el.style.transform='translate3d('+b.x+'px,'+b.y+'px,0) translate(-50%,-50%) rotate('+b.a+'deg) scale('+(1+b.p*.12)+')';el.style.filter='brightness('+(1+b.p*.45)+')'}});frame=requestAnimationFrame(tick)};
+ window.addEventListener('pointermove',move);document.documentElement.addEventListener('pointerleave',reset);window.addEventListener('resize',resize);window.addEventListener('scroll',onScroll,{passive:true});frame=requestAnimationFrame(tick);return()=>{cancelAnimationFrame(frame);window.removeEventListener('pointermove',move);document.documentElement.removeEventListener('pointerleave',reset);window.removeEventListener('resize',resize);window.removeEventListener('scroll',onScroll)};
+ },[reduced]);
+ return <div aria-hidden="true" className="liquid-background">{shapes.map((shape,i)=><div key={i} ref={el=>{refs.current[i]=el}} style={{position:'absolute',top:0,left:0,width:['min(58vw,121vh)','min(40vw,121vh)','min(27vw,121vh)'][i],transform:'translate('+['25vw,35vh','72vw,55vh','48vw,82vh'][i]+') translate(-50%,-50%)',willChange:reduced?undefined:'transform'}}><svg viewBox="0 0 800 560" className="liquid-object">
+ <defs><linearGradient id={`glass-rim-${i}`} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c9f2ff"/><stop offset=".25" stopColor="#3158ed"/><stop offset=".55" stopColor="#9b8aff"/><stop offset=".8" stopColor="#142653"/><stop offset="1" stopColor="#7edaff"/></linearGradient><radialGradient id={`glass-fill-${i}`} cx=".3" cy=".2" r=".85"><stop stopColor="#91caff" stopOpacity=".8"/><stop offset=".32" stopColor="#3158ed" stopOpacity=".22"/><stop offset=".7" stopColor="#080d28" stopOpacity=".75"/><stop offset="1" stopColor="#7760ff" stopOpacity=".7"/></radialGradient><filter id={`glass-blur-${i}`}><feGaussianBlur stdDeviation="18"/></filter><clipPath id={`glass-clip-${i}`}><path d={shape}/></clipPath></defs>
+ <path d={shape} fill={`url(#glass-fill-${i})`} stroke={`url(#glass-rim-${i})`} strokeWidth="4"/>
+ <g clipPath={`url(#glass-clip-${i})`} filter={`url(#glass-blur-${i})`} fill="none"><path d="M80 240Q180 70 350 200T720 110" stroke="#86cfff" strokeWidth="34" opacity=".65"/><path d="M120 350Q330 520 460 350T740 270" stroke="#6558ff" strokeWidth="55" opacity=".8"/><path d="M80 290Q290 100 420 310T750 180" stroke="#070d27" strokeWidth="100" opacity=".7"/></g>
+ </svg></div>)}</div>
 }
 import {lazy,Suspense} from 'react';import {Navbar} from './components/layout/Navbar';import {Footer} from './components/layout/Footer';import Hero from './components/sections/Hero';const Services=lazy(()=>import('./components/sections/Services'));const CaseStudies=lazy(()=>import('./components/sections/CaseStudies'));const Process=lazy(()=>import('./components/sections/Process'));const Testimonials=lazy(()=>import('./components/sections/Testimonials'));const Team=lazy(()=>import('./components/sections/Team'));const Contact=lazy(()=>import('./components/sections/Contact'));export default function App(){return <><LiquidGlass/><a href="#main" className="skip button primary">Skip to content</a><Navbar/><main id="main"><Hero/><Suspense fallback={<p role="status" className="p-6">Loading sections…</p>}><Services/><CaseStudies/><Process/><Testimonials/><Team/><Contact/></Suspense></main><Footer/></>}
