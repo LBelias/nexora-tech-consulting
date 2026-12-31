@@ -6,7 +6,7 @@ import {Button} from '../ui/Button';
 export default function Services(){
  const [expanded,setExpanded]=useState<string[]>([]);
  return <section id="services" aria-labelledby="services-title" className="section"><Container>
- <Reveal className="text-center mb-12 md:mb-16"><div className="relative"><span aria-hidden="true" className="block text-display font-semibold text-accent opacity-10 select-none">SERVICES</span><h2 id="services-title" className="absolute inset-0 flex items-center justify-center text-h2 font-semibold">Our services</h2></div></Reveal>
+ <Reveal className="text-center mb-12 md:mb-16"><div className="relative"><span aria-hidden="true" className="block text-display font-semibold text-accent opacity-10 select-none">SERVICES</span><h2 id="services-title" className="absolute inset-0 flex items-center justify-center text-h2 font-semibold">Our services</h2></div><p className="text-body-lg text-fg-muted max-w-2xl mx-auto mt-4">Intelligent solutions. Real impact.</p><p className="text-fg-muted max-w-2xl mx-auto mt-3">Combining engineering, artificial intelligence and digital strategy to accelerate your business growth.</p></Reveal>
  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
  {services.map((s,i)=>{const open=expanded.includes(s.name);return <Reveal key={s.name} index={i} className="h-full"><article className="relative flex flex-col h-full overflow-hidden rounded border border-border bg-bg-elevated p-6 md:p-8">
  <span aria-hidden="true" className="absolute bottom-0 right-4 text-display font-semibold text-accent opacity-10 select-none pointer-events-none">{i+1}</span>
