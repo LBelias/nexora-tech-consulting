@@ -19,5 +19,9 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .skip{position:absolute;left:24px;top:-100px;z-index:100}.skip:focus{top:12px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
 
-@media(min-width:768px){.testimonial-collage{width:min(100%,1100px);min-height:clamp(440px,48vw,650px)}.testimonial-float{position:absolute;left:var(--card-x);top:var(--card-y);width:43%;rotate:var(--card-rotation);}.testimonial-float:nth-child(3){z-index:2}.testimonial-float:nth-child(4){z-index:3}}
+@media(min-width:1024px){.testimonial-collage{width:min(100%,1200px);min-height:900px}.testimonial-float{position:absolute;left:var(--card-x);top:var(--card-y);width:32%;rotate:var(--card-rotation)}.testimonial-float:hover{z-index:20}}
+@media(min-width:768px) and (max-width:1023px){.testimonial-collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.testimonial-float{rotate:none}}
+
+/* Remove decorative outlines while retaining form and keyboard affordances. */
+main .border-border,main .border-accent{border-color:transparent}header.border-border,footer.border-border{border-color:transparent}
