@@ -1,4 +1,4 @@
-import {useRef,useState} from 'react';
+import {useRef} from 'react';
 import type {PointerEvent} from 'react';
 import {motion, useScroll, useSpring, useTransform, type MotionStyle} from 'framer-motion';
 import {testimonials} from '../../data/content';
@@ -16,15 +16,15 @@ function ScrollCard({children,index,style}:{children:React.ReactNode;index:numbe
 }
 export default function Testimonials(){
  const reduced=useReducedMotion();
- const [liked,setLiked]=useState<string[]>([]);
+ const demoLikes=[7,12,3,17,9,4,15,2,11,6,14,1];
  const cards=useRef<(HTMLDivElement|null)[]>([]);
  function reset(){cards.current.forEach(card=>{if(card)card.style.transform='translate(0px,0px)'})}
  function repel(e:PointerEvent<HTMLDivElement>){if(reduced||e.pointerType!=='mouse'||!window.matchMedia('(min-width:1024px)').matches)return;cards.current.forEach(card=>{if(!card)return;const anchor=card.closest('figure');if(!anchor)return;const b=anchor.getBoundingClientRect();const dx=b.left+b.width/2-e.clientX,dy=b.top+b.height/2-e.clientY;const d=Math.hypot(dx,dy);const radius=Math.hypot(b.width/2,b.height/2)+65;const force=Math.max(0,1-d/radius)*180;const angle=d<1?Math.PI/4:Math.atan2(dy,dx);card.style.transform='translate('+Math.cos(angle)*force+'px,'+Math.sin(angle)*force+'px)'})}
  return <section aria-labelledby="quotes-title" className="section overflow-hidden"><Container>
- <h2 id="quotes-title" className="text-h2 font-semibold text-center">What people say</h2><p className="text-center text-caption text-fg-muted mt-3">Illustrative testimonials — fictional examples, not actual customer feedback.</p>
+ <h2 id="quotes-title" className="text-h2 font-semibold text-center">What people say</h2><p className="text-center text-caption text-fg-muted mt-3">Illustrative testimonials and simulated reactions — not actual customer feedback or engagement.</p>
 
  <div className="relative mx-auto mt-12 grid gap-4 md:block testimonial-collage" onPointerMove={repel} onPointerLeave={reset} onPointerCancel={reset}>
  {testimonials.map((t,i)=>{const p=positions[i%positions.length];return <ScrollCard key={t.name} index={i} style={{'--card-x':p.x+'%','--card-y':p.y+'%','--card-rotation':p.r+'deg'} as MotionStyle}>
- <div ref={el=>{cards.current[i]=el}} className="bg-white text-slate-900 rounded-2xl p-5 shadow-lg" style={{transition:reduced?undefined:"transform 180ms ease-out"}}><div className="flex items-center gap-3 mb-3"><span aria-hidden="true" className="w-10 h-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center font-mono text-slate-600">{t.name.split(' ').map(n=>n[0]).join('')}</span><figcaption><p className="font-semibold text-sm">{t.name}</p></figcaption></div><blockquote className="text-sm leading-relaxed">“{t.quote}”</blockquote><div className="mt-3 flex gap-4"><button type="button" aria-label={'Like example by '+t.name} aria-pressed={liked.includes(t.name)} onPointerMove={e=>{e.stopPropagation();reset()}} onClick={()=>setLiked(prev=>prev.includes(t.name)?prev.filter(n=>n!==t.name):[...prev,t.name])} className={'inline-flex items-center gap-2 rounded p-2 '+(liked.includes(t.name)?'text-rose-600':'text-slate-500')}><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill={liked.includes(t.name)?'currentColor':'none'} stroke="currentColor" strokeWidth="1.5"><path d="M20 8c0-5-6-6-8-2-2-4-8-3-8 2 0 4 8 10 8 10s8-6 8-10Z"/></svg><span className="text-xs">{liked.includes(t.name)?1:0}</span></button></div></div></ScrollCard>})}
+ <div ref={el=>{cards.current[i]=el}} className="bg-white text-slate-900 rounded-2xl p-5 shadow-lg" style={{transition:reduced?undefined:"transform 180ms ease-out"}}><div className="flex items-center gap-3 mb-3"><span aria-hidden="true" className="w-10 h-10 shrink-0 rounded-full bg-slate-100 flex items-center justify-center font-mono text-slate-600">{t.name.split(' ').map(n=>n[0]).join('')}</span><figcaption><p className="font-semibold text-sm">{t.name}</p></figcaption></div><blockquote className="text-sm leading-relaxed">“{t.quote}”</blockquote><div className="mt-3 flex gap-4"><span className="inline-flex items-center gap-2 rounded p-2 text-rose-600" aria-label={demoLikes[i%demoLikes.length]+' simulated likes'}><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1.5"><path d="M20 8c0-5-6-6-8-2-2-4-8-3-8 2 0 4 8 10 8 10s8-6 8-10Z"/></svg><span className="text-xs">{demoLikes[i%demoLikes.length]}</span></span></div></div></ScrollCard>})}
  </div></Container></section>
 }
