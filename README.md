@@ -1,4 +1,4 @@
-# Nexora Tech Consulting
+# MAYOL
 React, TypeScript, Vite, Tailwind and Framer Motion.
 
 Run `npm install`, `npm run dev`, `npm run build`. For browser tests run `npx playwright install chromium` and `npm test`.
