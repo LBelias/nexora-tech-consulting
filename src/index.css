@@ -25,3 +25,5 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 /* Remove decorative outlines while retaining form and keyboard affordances. */
 main .border-border,main .border-accent{border-color:transparent}header.border-border,footer.border-border{border-color:transparent}
+
+.liquid-background{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.16;isolation:isolate}.dark .liquid-background{opacity:.32}.liquid-drift{position:absolute;top:12vh;left:24vw;width:clamp(420px,70vw,1400px);will-change:transform}.liquid-object{display:block;width:100%;height:auto;filter:drop-shadow(0 0 35px rgba(80,120,255,.18))}main,footer{position:relative;z-index:1}@media(max-width:767px){.liquid-drift{left:0;top:22vh;width:100vw}.liquid-background{opacity:.1}.dark .liquid-background{opacity:.19}}@media(prefers-reduced-motion:reduce){.liquid-drift{will-change:auto}}
