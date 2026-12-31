@@ -5,7 +5,7 @@ export interface ProcessStep {name:string;description:string}
 export interface Testimonial {quote:string;name:string;role:string;company:string}
 export interface TeamMember {name:string;role:string;expertise:string;initials:string}
 export interface ContactFields {name:string;email:string;company:string;service:string;message:string}
-export const firm={name:"Nexora Tech Consulting",tagline:"Technology, marketing and strategy for digital growth.",headline:"Build smarter. Grow digitally.",description:"We connect web and mobile development, digital marketing, analytics and strategic consulting to help B2B and B2C businesses grow."};
+export const firm={name:"MAYOL",tagline:"Technology, marketing and strategy for digital growth.",headline:"Build smarter. Grow digitally.",description:"We connect web and mobile development, digital marketing, analytics and strategic consulting to help B2B and B2C businesses grow."};
 export const services:Service[]=[
   {
     "name": "Web Development",
