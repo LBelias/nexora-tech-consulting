@@ -29,3 +29,16 @@ jobs:
           path: dist
       - uses: actions/deploy-pages@v4
         id: deployment
+  verify-domain:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Verify public TLS, homepage and www redirect
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --max-time 30 --retry 2 https://mayolai.com/ -o homepage.html
+          grep -Fq '<link rel="canonical" href="https://mayolai.com/">' homepage.html
+          redirect=$(curl --silent --show-error --max-time 30 --retry 2 -o /dev/null -w '%{http_code} %{redirect_url}' https://www.mayolai.com/)
+          echo "$redirect"
+          [[ "$redirect" == "301 https://mayolai.com/" || "$redirect" == "308 https://mayolai.com/" ]]
